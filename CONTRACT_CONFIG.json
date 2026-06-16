@@ -1,0 +1,20 @@
+{
+  "token": {
+    "name": "SMRK",
+    "symbol": "SMRK",
+    "standard": "ERC-20",
+    "network": "BSC",
+    "chainId": 56,
+    "manifest": "trustwallet.json",
+    "totalSupply": "1200000"
+  },
+  "network": {
+    "name": "Binance Smart Chain",
+    "chainId": 56,
+    "rpcUrl": "https://bsc-dataseed1.binance.org:8545",
+    "blockExplorer": "https://bscscan.com"
+  },
+  "metadata": {
+    "description": "Web3 Blockchain Portal for transaction data analysis"
+  }
+}
