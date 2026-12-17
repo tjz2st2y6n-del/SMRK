@@ -5,8 +5,12 @@
     "standard": "ERC-20",
     "network": "BSC",
     "chainId": 56,
+    "decimals": 18,
     "manifest": "trustwallet.json",
-    "totalSupply": "1200000"
+    "totalSupply": "1200000",
+    "initialSupply": "120000",
+    "maxSupply": "1200000",
+    "supplyUnit": "whole tokens; contract constructor values must be converted to 18-decimal base units"
   },
   "network": {
     "name": "Binance Smart Chain",
