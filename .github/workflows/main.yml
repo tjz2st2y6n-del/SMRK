@@ -27,10 +27,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm install --include=optional --no-audit --no-fund
+
+      - name: Install Hardhat Linux native runtime
+        run: |
+          EDR_VERSION=$(node -p "require('./node_modules/@nomicfoundation/edr/package.json').version")
+          npm install --no-save --include=optional --no-audit --no-fund "@nomicfoundation/edr-linux-x64-gnu@$EDR_VERSION"
 
       - name: Compile smart contracts
         run: npm run compile
