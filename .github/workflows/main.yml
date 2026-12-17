@@ -1,4 +1,3 @@
-
 name: SMRK Contract Checks
 
 on:
@@ -31,7 +30,7 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --include=optional --no-audit --no-fund
 
       - name: Compile smart contracts
         run: npm run compile
