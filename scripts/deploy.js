@@ -2,7 +2,7 @@ const { ethers } = require("hardhat");
 
 function requiredBigInt(name) {
   const value = process.env[name];
-  if (!value || !/^\\d+$/.test(value)) {
+  if (!value || !/^\d+$/.test(value)) {
     throw new Error(name + " must be set to an integer token amount in base units");
   }
   return BigInt(value);
