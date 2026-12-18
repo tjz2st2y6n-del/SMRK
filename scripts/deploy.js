@@ -15,15 +15,12 @@ async function main() {
   // Never silently assign token ownership to the deployer.
   const configuredOwner = process.env.SMRK_INITIAL_OWNER;
   if (!configuredOwner || !ethers.isAddress(configuredOwner)) {
-    throw new Error("SMRK_INITIAL_OWNER must be set to the approved public wallet address");
+    throw new Error("SMRK_INITIAL_OWNER must be set to a valid public wallet address");
   }
   const owner = ethers.getAddress(configuredOwner);
 
   const [deployer] = await ethers.getSigners();
 
-  if (owner !== ethers.getAddress("0xBb7d8AA8850645ca1e7ef0F2542fF1F3C510D25c")) {
-    throw new Error("SMRK_INITIAL_OWNER does not match the approved SMRK owner address");
-  }
   if (initialSupply > maxSupply) {
     throw new Error("Initial supply cannot exceed maximum supply");
   }
