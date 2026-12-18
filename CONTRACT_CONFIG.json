@@ -2,23 +2,24 @@
   "token": {
     "name": "SMRK",
     "symbol": "SMRK",
-    "standard": "ERC-20",
-    "network": "BSC",
-    "chainId": 56,
+    "standard": "BEP-20 (ERC-20 compatible)",
+    "network": "BSC Testnet",
+    "chainId": 97,
     "decimals": 18,
-    "manifest": "trustwallet.json",
-    "totalSupply": "1200000",
     "initialSupply": "120000",
+    "totalSupply": "120000",
     "maxSupply": "1200000",
-    "supplyUnit": "whole tokens; contract constructor values must be converted to 18-decimal base units"
+    "initiallyUnissued": "1080000",
+    "supplyUnit": "whole tokens; contract constructor values must be converted to 18-decimal base units",
+    "issuancePolicy": "Initial mint is 120000 SMRK; additional minting is owner-only and capped at 1200000 lifetime minted tokens. Burning does not restore issuance capacity."
   },
   "network": {
-    "name": "Binance Smart Chain",
-    "chainId": 56,
-    "rpcUrl": "https://bsc-dataseed1.binance.org:8545",
-    "blockExplorer": "https://bscscan.com"
+    "name": "BNB Smart Chain Testnet",
+    "chainId": 97,
+    "rpcUrl": "https://data-seed-prebsc-1-s1.binance.org:8545/",
+    "blockExplorer": "https://testnet.bscscan.com"
   },
   "metadata": {
-    "description": "Web3 Blockchain Portal for transaction data analysis"
+    "description": "SMRK testnet deployment configuration. Testnet tokens are for development and testing and do not represent monetary value or claims on assets."
   }
 }
