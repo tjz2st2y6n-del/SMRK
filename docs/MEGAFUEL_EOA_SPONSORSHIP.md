@@ -30,11 +30,11 @@ A separate sponsor policy is required; a public endpoint alone does not make tra
 - Create a dedicated **BSC Testnet** policy.
 - Use a finite activation window and conservative total/per-account spend and transaction-count limits.
 - Restrict eligible senders and/or destinations. For SMRK token transfers, evaluate whitelisting the deployed SMRK token contract and the ERC-20 `transfer(address,uint256)` method selector `0xa9059cbb`, plus an approved sender/recipient rule. Confirm exact policy matching behavior in the dashboard/API before funding.
-- Start with a private/internal test policy if supported by the current EOA product; otherwise use a narrowly scoped public policy.
+- For a one-wallet proof of concept, a private policy (type `1`) may be appropriate if the EOA API supports it for the selected account; it is owner-only and requests use the open-platform endpoint with `X-MegaFuel-Policy-Uuid`. For actual SMRK holder sponsorship, use a public policy (type `0`) with restrictive sender and/or destination whitelists. Do not confuse this EOA private-policy header flow with ERC-4337: the ERC-4337 product currently documents public policies only.
 - Keep the NodeReal API key exclusively in a server-side secret store or trusted operator environment. Never put it in browser code, Git, mobile app bundles, screenshots, support tickets, or chat.
 - Keep the policy UUID and sponsor management operations server-side where practical. The public EOA transaction-submission endpoint is separate from the sponsor-management API.
 
-NodeReal's current Sponsor Guidelines say self-service policy creation is available to registered MegaNode users and policies start with zero balance. An older Policy Management page still describes an approval-based beta flow; verify what the account dashboard actually permits before planning around either route.
+NodeReal's current Sponsor Guidelines say self-service policy creation is available to registered MegaNode users and policies start with zero balance. The current `pm_createPolicy` API also documents self-service creation using a MegaNode API key, `chainID: 97`, policy `type`, a start/end window, `minSupportedAmount`, and optional per-address/day gas and transaction caps. It explicitly initializes `maxGasCost` to zero, so the policy must be funded afterwards. An older Policy Management page still describes an approval-based beta flow; verify what the account dashboard actually permits before planning around either route. The published dashboard instructions say up to 20 policies/account, while the API reference says a default of 5 (platform-configurable); check the actual account limit rather than relying on either number.
 
 ## Testnet funding warning
 
@@ -67,6 +67,8 @@ The SMRK repository currently contains the token contract and Hardhat deployment
 - NodeReal MegaFuel overview: https://docs.nodereal.io/docs/megafuel-overview
 - NodeReal wallet integration: https://docs.nodereal.io/docs/wallet-integration-copy
 - NodeReal Sponsor Guidelines: https://docs.nodereal.io/docs/megafuel-sponsor-guidelines
+- NodeReal policy creation API: https://nodereal.readme.io/reference/pm-createpolicy
+- NodeReal private policy: https://docs.nodereal.io/docs/private-policy
 - NodeReal EOA API reference: https://nodereal.readme.io/reference/pm-issponsorable
 - NodeReal JavaScript SDK: https://github.com/node-real/megafuel-js-sdk
 - NodeReal client examples: https://github.com/node-real/megafuel-client-example
